@@ -1,6 +1,8 @@
-import { Book, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Link } from "react-router-dom";
+import readmartLogo from "@/assets/readmart-logo.jpg";
 
 const Footer = () => {
   return (
@@ -34,14 +36,9 @@ const Footer = () => {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="space-y-4">
-            <a href="/" className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-hero">
-                <Book className="h-5 w-5 text-primary-foreground" />
-              </div>
-              <span className="font-heading text-xl font-bold text-foreground">
-                Read<span className="text-primary">Mart</span>
-              </span>
-            </a>
+            <Link to="/" className="flex items-center gap-2">
+              <img src={readmartLogo} alt="ReadMart" className="h-10 w-auto rounded" />
+            </Link>
             <p className="text-sm text-muted-foreground">
               Your home for discovering amazing reads. We bring the best books right to your doorstep.
             </p>
@@ -71,24 +68,24 @@ const Footer = () => {
             </h4>
             <ul className="mt-4 space-y-3">
               <li>
-                <a href="#" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
+                <Link to="/about" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
-                  Our Story
-                </a>
+                <Link to="/shop" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
+                  Shop
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
-                  Blog
-                </a>
+                <Link to="/categories" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
+                  Categories
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
-                  Careers
-                </a>
+                <Link to="/contact" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
+                  Contact
+                </Link>
               </li>
             </ul>
           </div>
