@@ -97,24 +97,24 @@ const Footer = () => {
             </h4>
             <ul className="mt-4 space-y-3">
               <li>
-                <a href="#" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
+                <Link to="/help" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
                   Help Center
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
+                <Link to="/shipping" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
                   Shipping Info
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
+                <Link to="/returns" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
                   Returns & Exchanges
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
+                <Link to="/track-order" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
                   Track Order
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -151,12 +151,12 @@ const Footer = () => {
             © 2024 ReadMart. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
+            <Link to="/privacy" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
               Privacy Policy
-            </a>
-            <a href="#" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
+            </Link>
+            <Link to="/terms" className="text-sm text-muted-foreground transition-smooth hover:text-primary">
               Terms of Service
-            </a>
+            </Link>
           </div>
         </div>
       </div>

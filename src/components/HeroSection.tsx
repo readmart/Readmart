@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-books.jpg";
 
 const HeroSection = () => {
@@ -32,14 +33,18 @@ const HeroSection = () => {
             </p>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-center lg:justify-start animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
-              <Button variant="hero" size="xl" className="gap-2">
-                Browse Books
-                <ArrowRight className="h-5 w-5" />
-              </Button>
-              <Button variant="hero-outline" size="xl" className="gap-2">
-                <BookOpen className="h-5 w-5" />
-                New Arrivals
-              </Button>
+              <Link to="/shop">
+                <Button variant="default" size="lg" className="gap-2 w-full sm:w-auto">
+                  Browse Books
+                  <ArrowRight className="h-5 w-5" />
+                </Button>
+              </Link>
+              <Link to="/shop?sort=newest">
+                <Button variant="outline" size="lg" className="gap-2 w-full sm:w-auto">
+                  <BookOpen className="h-5 w-5" />
+                  New Arrivals
+                </Button>
+              </Link>
             </div>
 
             {/* Stats */}
