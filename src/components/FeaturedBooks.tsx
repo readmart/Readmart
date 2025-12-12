@@ -1,130 +1,44 @@
 import { Star, ShoppingCart, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import book1 from "@/assets/book-1.jpg";
-import book2 from "@/assets/book-2.jpg";
-import book3 from "@/assets/book-3.jpg";
-import book4 from "@/assets/book-4.jpg";
-
-interface Book {
-  id: number;
-  title: string;
-  author: string;
-  price: number;
-  originalPrice?: number;
-  rating: number;
-  reviews: number;
-  image: string;
-  badge?: string;
-}
-
-const books: Book[] = [
-  {
-    id: 1,
-    title: "The Silent Shore",
-    author: "Elena Rivers",
-    price: 24.99,
-    originalPrice: 29.99,
-    rating: 4.8,
-    reviews: 256,
-    image: book1,
-    badge: "Bestseller",
-  },
-  {
-    id: 2,
-    title: "Midnight Echoes",
-    author: "James Crawford",
-    price: 19.99,
-    rating: 4.6,
-    reviews: 189,
-    image: book2,
-    badge: "New",
-  },
-  {
-    id: 3,
-    title: "Forever Yours",
-    author: "Sophie Hart",
-    price: 16.99,
-    originalPrice: 21.99,
-    rating: 4.9,
-    reviews: 412,
-    image: book3,
-  },
-  {
-    id: 4,
-    title: "The Growth Mindset",
-    author: "Dr. Michael Chen",
-    price: 22.99,
-    rating: 4.7,
-    reviews: 328,
-    image: book4,
-    badge: "Popular",
-  },
-];
-
-const BookCard = ({ book }: { book: Book }) => {
-  return (
-    <div className="group relative overflow-hidden rounded-xl bg-card shadow-card transition-smooth hover:shadow-elevated">
-      {/* Badge */}
-      {book.badge && (
-        <div className="absolute left-3 top-3 z-10 rounded-full bg-gradient-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
-          {book.badge}
-        </div>
-      )}
-
-      {/* Wishlist Button */}
-      <button 
-        className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-card/90 text-muted-foreground shadow-sm backdrop-blur transition-smooth hover:bg-card hover:text-destructive"
-        aria-label="Add to wishlist"
-      >
-        <Heart className="h-4 w-4" />
-      </button>
-
-      {/* Image */}
-      <div className="relative aspect-[2/3] overflow-hidden bg-secondary">
-        <img
-          src={book.image}
-          alt={book.title}
-          className="h-full w-full object-cover transition-smooth group-hover:scale-105"
-        />
-      </div>
-
-      {/* Content */}
-      <div className="p-4">
-        <h3 className="font-heading text-base font-semibold text-foreground line-clamp-1">
-          {book.title}
-        </h3>
-        <p className="mt-1 text-sm text-muted-foreground">{book.author}</p>
-
-        {/* Rating */}
-        <div className="mt-2 flex items-center gap-1">
-          <Star className="h-4 w-4 fill-accent text-accent" />
-          <span className="text-sm font-medium text-foreground">{book.rating}</span>
-          <span className="text-sm text-muted-foreground">({book.reviews})</span>
-        </div>
-
-        {/* Price & Action */}
-        <div className="mt-4 flex items-center justify-between">
-          <div className="flex items-baseline gap-2">
-            <span className="font-heading text-lg font-bold text-primary">
-              ${book.price}
-            </span>
-            {book.originalPrice && (
-              <span className="text-sm text-muted-foreground line-through">
-                ${book.originalPrice}
-              </span>
-            )}
-          </div>
-          <Button variant="default" size="sm" className="gap-1.5">
-            <ShoppingCart className="h-4 w-4" />
-            Add
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-};
+import { Link } from "react-router-dom";
+import { books } from "@/data/books";
+import { useCart } from "@/contexts/CartContext";
+import { useWishlist } from "@/contexts/WishlistContext";
+import { toast } from "@/hooks/use-toast";
 
 const FeaturedBooks = () => {
+  const { addToCart } = useCart();
+  const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
+  
+  // Get top 4 books by rating
+  const featuredBooks = [...books].sort((a, b) => b.rating - a.rating).slice(0, 4);
+
+  const handleAddToCart = (e: React.MouseEvent, book: typeof books[0]) => {
+    e.preventDefault();
+    addToCart(book);
+    toast({
+      title: "Added to cart",
+      description: `${book.title} has been added to your cart.`,
+    });
+  };
+
+  const handleWishlist = (e: React.MouseEvent, book: typeof books[0]) => {
+    e.preventDefault();
+    if (isInWishlist(book.id)) {
+      removeFromWishlist(book.id);
+      toast({
+        title: "Removed from wishlist",
+        description: `${book.title} has been removed from your wishlist.`,
+      });
+    } else {
+      addToWishlist(book);
+      toast({
+        title: "Added to wishlist",
+        description: `${book.title} has been added to your wishlist.`,
+      });
+    }
+  };
+
   return (
     <section className="bg-background py-16 md:py-24">
       <div className="container">
@@ -143,22 +57,91 @@ const FeaturedBooks = () => {
 
         {/* Book Grid */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {books.map((book, index) => (
-            <div 
+          {featuredBooks.map((book, index) => (
+            <Link 
+              to={`/book/${book.id}`}
               key={book.id} 
-              className="animate-fade-in-up"
+              className="group relative overflow-hidden rounded-xl bg-card shadow-card transition-smooth hover:shadow-elevated hover:-translate-y-1 animate-fade-in-up"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <BookCard book={book} />
-            </div>
+              {/* Badge */}
+              {book.originalPrice && (
+                <div className="absolute left-3 top-3 z-10 rounded-full bg-gradient-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
+                  Sale
+                </div>
+              )}
+
+              {/* Wishlist Button */}
+              <button 
+                onClick={(e) => handleWishlist(e, book)}
+                className={`absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-card/90 shadow-sm backdrop-blur transition-smooth hover:bg-card ${
+                  isInWishlist(book.id) ? "text-destructive" : "text-muted-foreground hover:text-destructive"
+                }`}
+                aria-label={isInWishlist(book.id) ? "Remove from wishlist" : "Add to wishlist"}
+              >
+                <Heart className={`h-4 w-4 ${isInWishlist(book.id) ? "fill-current" : ""}`} />
+              </button>
+
+              {/* Image */}
+              <div className="relative aspect-[2/3] overflow-hidden bg-secondary">
+                <img
+                  src={book.image}
+                  alt={book.title}
+                  className="h-full w-full object-cover transition-smooth group-hover:scale-105"
+                />
+              </div>
+
+              {/* Content */}
+              <div className="p-4">
+                <span className="text-xs font-medium uppercase tracking-wider text-primary">
+                  {book.category}
+                </span>
+                <h3 className="mt-1 font-heading text-base font-semibold text-foreground line-clamp-1">
+                  {book.title}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">{book.author}</p>
+
+                {/* Rating */}
+                <div className="mt-2 flex items-center gap-1">
+                  <Star className="h-4 w-4 fill-accent text-accent" />
+                  <span className="text-sm font-medium text-foreground">{book.rating}</span>
+                  <span className="text-sm text-muted-foreground">({book.reviews})</span>
+                </div>
+
+                {/* Price & Action */}
+                <div className="mt-4 flex items-center justify-between">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-heading text-lg font-bold text-primary">
+                      ${book.price}
+                    </span>
+                    {book.originalPrice && (
+                      <span className="text-sm text-muted-foreground line-through">
+                        ${book.originalPrice}
+                      </span>
+                    )}
+                  </div>
+                  <Button 
+                    variant="default" 
+                    size="sm" 
+                    className="gap-1.5"
+                    onClick={(e) => handleAddToCart(e, book)}
+                  >
+                    <ShoppingCart className="h-4 w-4" />
+                    Add
+                  </Button>
+                </div>
+              </div>
+            </Link>
           ))}
         </div>
 
         {/* View All */}
         <div className="mt-12 text-center">
-          <Button variant="hero-outline" size="lg">
-            View All Books
-          </Button>
+          <Link to="/shop">
+            <Button variant="outline" size="lg">
+              View All Books
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

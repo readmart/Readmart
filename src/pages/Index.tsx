@@ -2,7 +2,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import FeaturedBooks from "@/components/FeaturedBooks";
+import NewArrivals from "@/components/NewArrivals";
 import Categories from "@/components/Categories";
+import PromoBanner from "@/components/PromoBanner";
 import WhyChooseUs from "@/components/WhyChooseUs";
 
 const Index = () => {
@@ -12,6 +14,8 @@ const Index = () => {
       <main className="flex-1">
         <HeroSection />
         <FeaturedBooks />
+        <PromoBanner />
+        <NewArrivals />
         <Categories />
         <WhyChooseUs />
       </main>
