@@ -27,6 +27,8 @@ import ReturnsPolicy from "./pages/ReturnsPolicy";
 import TrackOrder from "./pages/TrackOrder";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
+import BookClub from "./pages/BookClub";
+import Events from "./pages/Events";
 import FounderDashboard from "./pages/FounderDashboard";
 import NotFound from "./pages/NotFound";
 
@@ -68,6 +70,8 @@ const App = () => (
                 <Route path="/track-order" element={<TrackOrder />} />
                 <Route path="/privacy" element={<PrivacyPolicy />} />
                 <Route path="/terms" element={<TermsOfService />} />
+                <Route path="/book-club" element={<BookClub />} />
+                <Route path="/events" element={<Events />} />
                 <Route path="/founder-dashboard" element={
                   <ProtectedRoute requireFounder>
                     <FounderDashboard />

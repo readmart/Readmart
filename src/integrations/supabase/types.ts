@@ -77,6 +77,87 @@ export type Database = {
         }
         Relationships: []
       }
+      categories: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          icon: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean | null
+          name: string
+          slug: string
+          sort_order: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          name: string
+          slug: string
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          name?: string
+          slug?: string
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      gift_cards: {
+        Row: {
+          balance: number
+          code: string
+          created_at: string | null
+          expires_at: string | null
+          id: string
+          is_active: boolean | null
+          message: string | null
+          original_amount: number
+          purchaser_email: string | null
+          recipient_email: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          balance: number
+          code: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          message?: string | null
+          original_amount: number
+          purchaser_email?: string | null
+          recipient_email?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          balance?: number
+          code?: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          message?: string | null
+          original_amount?: number
+          purchaser_email?: string | null
+          recipient_email?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       order_items: {
         Row: {
           book_author: string | null
@@ -279,6 +360,42 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      shipping_zones: {
+        Row: {
+          created_at: string | null
+          delivery_days: string | null
+          id: string
+          is_pickup: boolean | null
+          location_name: string
+          price: number
+          region: string | null
+          sort_order: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          delivery_days?: string | null
+          id?: string
+          is_pickup?: boolean | null
+          location_name: string
+          price?: number
+          region?: string | null
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          delivery_days?: string | null
+          id?: string
+          is_pickup?: boolean | null
+          location_name?: string
+          price?: number
+          region?: string | null
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
       }
       site_settings: {
         Row: {
