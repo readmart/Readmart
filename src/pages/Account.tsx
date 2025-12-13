@@ -347,42 +347,38 @@ const Account = () => {
                   </div>
                 ) : (
                   <div className="grid gap-4 sm:grid-cols-2">
-                    {wishlistItems.map((bookId) => {
-                      const book = books.find(b => b.id === bookId);
-                      if (!book) return null;
-                      return (
-                        <div
-                          key={bookId}
-                          className="flex gap-4 rounded-xl border border-border bg-card p-4"
-                        >
-                          <img
-                            src={book.image}
-                            alt={book.title}
-                            className="h-24 w-16 rounded object-cover"
-                          />
-                          <div className="flex-1">
-                            <h4 className="font-medium text-foreground">{book.title}</h4>
-                            <p className="text-sm text-muted-foreground">{book.author}</p>
-                            <p className="mt-1 font-semibold text-primary">${book.price}</p>
-                            <div className="mt-2 flex gap-2">
-                              <Button
-                                size="sm"
-                                onClick={() => handleMoveToCart(bookId)}
-                              >
-                                Add to Cart
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => removeFromWishlist(bookId)}
-                              >
-                                Remove
-                              </Button>
-                            </div>
+                    {wishlistItems.map((book) => (
+                      <div
+                        key={book.id}
+                        className="flex gap-4 rounded-xl border border-border bg-card p-4"
+                      >
+                        <img
+                          src={book.image}
+                          alt={book.title}
+                          className="h-24 w-16 rounded object-cover"
+                        />
+                        <div className="flex-1">
+                          <h4 className="font-medium text-foreground">{book.title}</h4>
+                          <p className="text-sm text-muted-foreground">{book.author}</p>
+                          <p className="mt-1 font-semibold text-primary">${book.price}</p>
+                          <div className="mt-2 flex gap-2">
+                            <Button
+                              size="sm"
+                              onClick={() => handleMoveToCart(book.id)}
+                            >
+                              Add to Cart
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => removeFromWishlist(book.id)}
+                            >
+                              Remove
+                            </Button>
                           </div>
                         </div>
-                      );
-                    })}
+                      </div>
+                    ))}
                   </div>
                 )}
               </TabsContent>
