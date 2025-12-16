@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-blue: #12A3C0;
+  --brand-orange: #F58634;
+  --brand-gray: #6B7280;
+}

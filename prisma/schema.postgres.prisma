@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  orders    Order[]
+  reviews   Review[]
+}
+
+model Book {
+  id          String   @id @default(cuid())
+  title       String   @unique
+  author      String
+  description String?
+  priceCents  Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  reviews     Review[]
+  orderItems  OrderItem[]
+}
+
+model Order {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  createdAt DateTime  @default(now())
+  status    String
+  items     OrderItem[]
+  payments  Payment[]
+}
+
+model OrderItem {
+  id       String @id @default(cuid())
+  orderId  String
+  order    Order  @relation(fields: [orderId], references: [id])
+  bookId   String
+  book     Book   @relation(fields: [bookId], references: [id])
+  quantity Int
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  bookId    String
+  book      Book     @relation(fields: [bookId], references: [id])
+  rating    Int
+  content   String?
+  createdAt DateTime @default(now())
+}
+
+model Payment {
+  id          String   @id @default(cuid())
+  orderId     String?
+  order       Order?   @relation(fields: [orderId], references: [id])
+  provider    String
+  status      String
+  amountCents Int
+  externalId  String?
+  locationUrl String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  events      KopoKopoEvent[]
+}
+
+model KopoKopoEvent {
+  id        String   @id @default(cuid())
+  type      String
+  payload   Json
+  signature String?
+  paymentId String?
+  payment   Payment?  @relation(fields: [paymentId], references: [id])
+  createdAt DateTime @default(now())
+}
