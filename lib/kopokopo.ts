@@ -7,6 +7,7 @@ export async function getAccessToken() {
   const secret = process.env.KOPOKOPO_CLIENT_SECRET
   if (!id || !secret) throw new Error('missing_kopokopo_env')
   const body = new URLSearchParams({ client_id: id, client_secret: secret, grant_type: 'client_credentials' })
+  console.info('[kopokopo] requesting token', { endpoint: `${baseUrl}/oauth/token` })
   const resp = await fetch(`${baseUrl}/oauth/token`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'readmart/1.0' },
@@ -14,12 +15,14 @@ export async function getAccessToken() {
   })
   if (!resp.ok) {
     const t = await resp.text()
-    throw new Error(`oauth_failed:${t}`)
+    console.warn('[kopokopo] oauth_failed', { status: resp.status })
+    throw new Error(`oauth_failed:${resp.status}`)
   }
   return resp.json() as Promise<{ access_token: string; token_type: string; expires_in: number }>
 }
 
 export async function initiateIncomingPayment(token: string, payload: any, idempotencyKey: string) {
+  console.info('[kopokopo] initiate incoming payment', { endpoint: `${baseUrl}/api/v1/incoming_payments` })
   const resp = await fetch(`${baseUrl}/api/v1/incoming_payments`, {
     method: 'POST',
     headers: {
@@ -32,7 +35,8 @@ export async function initiateIncomingPayment(token: string, payload: any, idemp
   })
   if (!resp.ok) {
     const t = await resp.text()
-    throw new Error(`incoming_payment_failed:${t}`)
+    console.warn('[kopokopo] incoming_payment_failed', { status: resp.status })
+    throw new Error(`incoming_payment_failed:${resp.status}`)
   }
   const location = resp.headers.get('Location')
   return { location }
